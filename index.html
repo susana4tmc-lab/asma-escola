@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asma"><meta name="application-name" content="Asma">
+<meta name="theme-color" content="#0b6e74">
+<title>Asma na escola – Guia rápido</title>
+<style>
+:root{--bg:#eef6f5;--card:#fff;--tx:#1d1b26;--mut:#5d5a6b;--bd:#cfe2df;--pu:#0b6e74;--red:#b3261e;--redbg:#fdecea;--ye:#ffd60a;--c:#0b6e74;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:18px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+.top{background:var(--pu);color:#fff;padding:16px 16px 18px;border-radius:0 0 24px 24px}
+.top .in{max-width:760px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.logo{width:56px;height:56px;flex:none;border-radius:14px;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.inst{margin-left:auto;flex:none;background:#fff;color:var(--pu);border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer}.inst[hidden]{display:none}
+.top h1{margin:0;font-size:clamp(1.35rem,6vw,1.9rem);line-height:1.15}.top p{margin:3px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+.crise{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 0;padding:18px 16px;border:3px solid #ffd7d2;border-radius:22px;background:var(--red);color:#fff;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.crise>span{font-size:2.4rem;line-height:1}.crise b{display:block;font-size:1.35rem;line-height:1.2}.crise small{display:block;margin-top:4px;font-size:.95rem;opacity:.95}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin:12px 0 0;border:0;border-radius:18px;background:#7f1d17;color:#fff;font-weight:700;font-size:1.25rem;text-decoration:none;cursor:pointer}
+.med{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;margin:12px 0 0;padding:10px 14px;border:2px solid #e6bf00;border-left:8px solid #b38f00;border-radius:18px;background:var(--ye);color:#1b1b1b;text-align:left;font-weight:700;font-size:1.08rem;cursor:pointer}
+.med>span{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.75);font-size:1.6rem}.med>b{flex:1;line-height:1.25}.med small{display:block;font-weight:400;font-size:.88rem}.med>i{font-style:normal;font-size:1.6rem}
+.grp{margin:26px 0 10px;font-size:1.2rem}
+.rows{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:10px 14px;border:1px solid var(--bd);border-left:7px solid var(--c);border-radius:16px;background:var(--card);color:var(--tx);font-weight:700;font-size:1.05rem;text-align:left;cursor:pointer}
+.row>span{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,transparent);font-size:1.5rem}
+.row>b{flex:1;line-height:1.25}.row small{display:block;font-weight:400;color:var(--mut);font-size:.88rem}.row>i{font-style:normal;font-size:1.6rem;color:var(--mut)}
+@media(min-width:700px){.rows.two{grid-template-columns:1fr 1fr}}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--bd);font-size:.9rem;color:var(--mut)}.foot b{color:var(--tx)}
+.nav{display:flex;gap:8px;margin:0 0 10px}
+.nav button{border:0;border-radius:14px;background:var(--pu);color:#fff;font-weight:700;font-size:1.05rem;padding:11px 18px;cursor:pointer;box-shadow:0 2px 0 #074b4f}.nav button:active{transform:translateY(1px)}
+.hero{background:var(--c);color:#fff;border-radius:22px;padding:18px;margin:6px 0 14px;display:flex;gap:14px;align-items:center}
+.hero>span{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.95);font-size:2.2rem}
+.hero h2{margin:0;font-size:1.5rem;line-height:1.2}.hero p{margin:6px 0 0;font-size:.98rem;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--bd);border-left:7px solid var(--c);border-radius:18px;padding:12px 16px 14px;margin:12px 0}
+.card h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.1rem}.card h3 span{font-size:1.4rem}
+.card ul,.card ol{margin:0;padding-left:1.2em}.card li{margin:7px 0}.card p{margin:6px 0}
+.card.red{border-color:var(--red);background:var(--redbg)}.card.ok{border-left-color:#2e7d32}.card.ye{border-left-color:#b38f00;background:#fff8d6}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}
+@media(min-width:560px){.ig.n3{grid-template-columns:repeat(3,1fr)}}
+.ig>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 8px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,var(--card));font-size:.95rem;line-height:1.3}
+.ig>div>span{font-size:1.8rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vs>div{border-radius:16px;padding:12px;background:color-mix(in srgb,var(--c) 9%,var(--card))}.vs b{display:block;margin-bottom:4px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.cred{display:block;margin-top:8px;font-size:.8rem;line-height:1.4}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stage .vid{width:100%;max-width:560px;flex:none}.stage .src{margin:0!important}
+.yt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:8px 0 4px;border-radius:14px;background:#c4302b;color:#fff;font-weight:700;text-decoration:none}
+.src{font-size:.85rem;color:var(--mut);margin:16px 2px}
+.next{display:flex;gap:10px;margin:18px 0 0}.next button{flex:1;min-height:56px;border-radius:14px;font-weight:700;cursor:pointer;padding:8px 12px}
+.next .pv{background:var(--pu);color:#fff;border:0;box-shadow:0 2px 0 #074b4f}.next .nx{background:var(--c);color:#fff;border:0}
+.swatch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.swatch div{display:flex;gap:8px;align-items:center;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:.92rem;line-height:1.25}.swatch i{width:30px;height:30px;border-radius:8px;flex:none}
+/* teste */
+.q{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 14px;margin:12px 0}.q p{margin:0 0 8px;font-weight:700}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);cursor:pointer}
+.q button.ok{border-color:#2e7d32;background:#e5f4e6}.q button.no{border-color:var(--red);background:var(--redbg)}
+.q .ex{margin:8px 0 0;font-size:.95rem}.q .ex small{display:block;color:var(--mut)}
+.score{font-weight:700;text-align:center;margin:14px 0}
+/* passo a passo (sobreposição) */
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.ov .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--oc,#0b6e74);color:#fff}
+.ov .bar b{font-size:1rem}.ov .bar button{border:2px solid #fff;border-radius:10px;background:none;color:#fff;font-weight:700;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.tmr{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;background:#123c3e;color:#fff;font-weight:700}
+.tmr .t{font-variant-numeric:tabular-nums;font-size:1.6rem;letter-spacing:1px}
+.tmr button{border:2px solid #fff;border-radius:10px;background:none;color:#fff;font-weight:700;padding:4px 12px;cursor:pointer}
+.tmr.w{background:#b3261e}.tmr .m{font-size:.95rem}
+.ov .stage{flex:1;min-height:0;overflow:auto;width:100%;max-width:760px;margin:0 auto;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;gap:12px}
+.ov .em{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--card);font-size:3rem;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--oc,#0b6e74) 40%,transparent);flex:none}
+.ov .ph{flex:0 0 auto;height:auto;width:min(100%,420px);max-height:34dvh;object-fit:contain;border-radius:16px}.ov .ph.sm{width:min(70%,280px)}body.pres .ov .ph.sm{width:auto;max-width:340px}
+.ov .stage p.cap{font-size:.9rem;color:#2e7d32;font-weight:700;margin:-4px 0 0}
+.ov .phs{display:flex;gap:8px;justify-content:center;align-items:center;width:100%;flex:none}.ov .phs img{min-width:0;flex:1 1 0;max-width:260px;max-height:30dvh;object-fit:contain;border-radius:12px}body.pres .ov .phs img{max-height:42dvh;max-width:420px}
+body.pres .ov .ph{max-height:46dvh}
+.ov .cr{font-size:.75rem!important;color:var(--mut)}
+.ov h2{margin:0;font-size:1.5rem;line-height:1.2}.ov .stage p{margin:0;font-size:1.15rem;line-height:1.45}
+.ov .stage ul{text-align:left;margin:0;padding-left:1.2em;font-size:1.1rem;line-height:1.4}.ov .stage li{margin:6px 0}
+.ov .ch{display:grid;gap:10px;width:100%}.ov .ch button,.ov .ch a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:14px;border:0;font-weight:700;font-size:1.1rem;cursor:pointer;text-decoration:none;padding:8px 12px}
+.ov .ch .y{background:var(--ye);color:#1b1b1b}.ov .ch .r{background:var(--red);color:#fff}.ov .ch .g{background:var(--card);color:var(--tx);border:2px solid var(--bd)}
+.ov .alert{width:100%;padding:10px 12px;border-radius:14px;background:var(--redbg);border:2px solid var(--red);font-size:1.02rem;text-align:left}
+.ov .sm{font-size:.85rem!important;color:var(--mut)}
+.ov .foot2{display:flex;gap:10px;width:100%;max-width:760px;margin:0 auto;padding:10px 16px 14px}
+.ov .foot2 button{flex:1;min-height:62px;border-radius:14px;font-weight:700;font-size:1.15rem;cursor:pointer}
+.ov .pv{background:var(--card);color:var(--tx);border:2px solid var(--bd)}.ov .pv:disabled{opacity:.35}.ov .nx{background:var(--oc,#0b6e74);color:#fff;border:0}
+:focus-visible{outline:3px solid #f5c400;outline-offset:2px}
+/* PC: modo de apresentação */
+body.pres main{max-width:1100px}body.pres .stage{max-width:1000px}body.pres .ov h2{font-size:2.2rem}body.pres .ov .stage p,body.pres .ov .stage ul{font-size:1.45rem}body.pres .ov .em{width:150px;height:150px;font-size:5rem}
+body.pres .apg .card,body.pres .apg .hero{font-size:1.15rem}
+.pcb{display:none}body.pres .pcb{display:inline-block}
+.bi{width:2.2em;height:2.2em;border-radius:50%;object-fit:cover;background:#fff;vertical-align:middle;margin-right:.5em;box-shadow:0 0 0 2px #fff8}
+.ii{overflow:hidden;background:#fff!important;padding:0!important;box-shadow:inset 0 0 0 2px #c9dedb}.row>span .pli,.hero>span .pli{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}.card h3 .pli,.pzs .pli{width:1.8em;height:1.8em;object-fit:cover;border-radius:50%;vertical-align:middle;background:#fff;box-shadow:0 0 0 1px #c9dedb}
+.ii img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hbt{margin-left:auto;display:flex;gap:8px;flex:none}.hbt .inst{margin-left:0}
+body.pm .top{padding:8px 16px;border-radius:0}body.pm .top p{display:none}body.pm .top .logo{width:40px;height:40px}
+body.pm main{max-width:1200px}body.pm .apg{zoom:1.35;position:relative}body.pm .apg .hero{padding:12px 20px}body.pm .apg .hero p{display:none}
+body.pm .apg .pmh{display:none!important}body.pm .apg .next{display:none}
+.pmn .pmpv{margin-right:auto;background:var(--pu)!important}body.pm .plsc{display:flow-root}body.pm .card img.plsi{float:left;width:auto;max-width:48%;max-height:36vh;margin:0 20px 8px 0}
+.card img.plsi{width:100%;max-width:460px;max-height:46vh;object-fit:contain;display:block;margin:4px auto 10px;border-radius:14px;background:#fff}.plsb{display:block;width:100%;margin:6px 0 14px;border:0;border-radius:16px;background:#2e6b4f;color:#fff;font-weight:700;font-size:1.1rem;padding:14px;cursor:pointer}
+.pmn{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:16px;font-size:1.1rem;color:var(--mut)}
+.pmn button{font-weight:700;font-size:1.2rem;padding:12px 22px;border-radius:14px;border:0;background:#0b6e7f;color:#fff;cursor:pointer}
+body.pm .pmar{zoom:.75}.pmar{position:fixed;top:50%;transform:translateY(-50%);width:56px;height:96px;border:0;border-radius:16px;background:#0b6e7f22;color:#0b6e7f;font-size:3rem;cursor:pointer;z-index:5}.pmar.l{left:10px}.pmar.r{right:10px}.pmar:hover{background:#0b6e7f44}
+body.pm .rows,body.pm .crise,body.pm .med,body.pm .call{font-size:1.25rem}
+@media print{.pmn,.pmar{display:none}}
+
+/* cartaz A4 */
+#poster{display:none}
+.pz{color:#1d1b26;font-size:11pt;line-height:1.3;background:#fff;zoom:1.25}
+.pzh{display:flex;align-items:center;gap:4mm;padding:4mm 5mm;border-radius:3mm;color:#fff;background:#b3261e;margin-bottom:4mm}.pzh span{font-size:28pt}.pzh h1{margin:0;font-size:22pt;line-height:1.1}.pzh p{margin:1mm 0 0;font-size:11pt}
+.pzg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.pzs{display:flex;gap:3mm;align-items:flex-start;border:1.2pt solid #c9dedb;border-radius:3mm;padding:3mm;break-inside:avoid}.pzs>span{font-size:20pt;line-height:1}.pzs b{display:block;font-size:11.5pt;margin-bottom:1mm}.pzs p{margin:0;font-size:10pt}
+.pzs.no{border-color:#b3261e;background:#fdecea}
+.pz112{margin:4mm 0;padding:4mm;background:#b3261e;color:#fff;border-radius:3mm;font-size:12pt}.pz112 b{font-size:17pt}
+.pz112 ul{margin:1mm 0 0;padding-left:5mm}
+.pzfl{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin:3mm 0}.pzfl div{border-bottom:1pt solid #8a8598;padding:1mm 0 7mm;font-size:9.5pt;color:#4a4658}.pzfl .w{grid-column:1/-1}
+.pq{color:#1d1b26;font-size:10.5pt;line-height:1.3;background:#fff}
+.pqpsi{margin:0 0 2mm;padding:2.5mm 4mm;border:1.5pt solid var(--pc);border-radius:3mm;background:#fff8d6;font-size:11pt}
+.pqsw{display:flex;flex-wrap:wrap;gap:2mm 5mm;align-items:center;margin:2mm 0 3mm;font-size:10pt}.pqsw i{display:inline-block;width:5mm;height:5mm;border-radius:1mm;vertical-align:-1mm;margin-right:1.5mm;border:.6pt solid #0004}
+.pqg{display:grid;gap:3mm}.pqg.c3{grid-template-columns:repeat(3,1fr)}.pqg.c2{grid-template-columns:1fr 1fr}
+.pqs{border:1.2pt solid #c9dedb;border-radius:3mm;padding:2.5mm;break-inside:avoid}
+.pqi{height:31mm;display:flex;align-items:center;justify-content:center;gap:1mm;margin-bottom:2mm;border-radius:2mm;overflow:hidden;background:#f6fbfa}.pqg.c2 .pqi{height:78mm}.pq .pzfl div{padding-bottom:5mm}.pq .pzh{margin-bottom:3mm}
+.pqi img{max-width:100%;max-height:100%;object-fit:contain}.pqi.two img{max-width:49%}.pqi.em{font-size:40pt}
+.pqs b{display:flex;gap:2mm;align-items:center;font-size:11pt;margin-bottom:1mm;line-height:1.15}.pqs b i{font-style:normal;flex:none;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:10pt}.pqs b i:empty{display:none}
+.pqs p{margin:0;font-size:9.5pt}
+.pq .pz112{font-size:11pt}.pq .pz112 b{font-size:14pt}
+.pzf{margin-top:3mm;padding-top:2mm;border-top:1.2pt solid #c9dedb;font-size:8.5pt;color:#5d5a6b}
+@media print{@page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important}body>*:not(#poster){display:none!important}#poster{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.myi{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:8px 0 4px;border-radius:14px;background:#0b6e74;color:#fff;font-weight:700;text-decoration:none;text-align:center;padding:6px 12px}
+.lk{display:grid;gap:8px;margin:8px 0}.lk a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);text-decoration:none;font-weight:700}.lk a small{display:block;font-weight:400;color:var(--mut)}.lk a span{font-size:1.5rem}
+.gv{display:grid;gap:8px;margin:8px 0}.gv>div{border-radius:14px;padding:10px 12px;border-left:7px solid var(--g)}.gv b{display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img class="logo" src="icon-192.png" alt="" aria-hidden="true"><div><h1>Asma na escola</h1><p>Guia rápido para quem cuida na escola · Saúde Escolar UCC Loures</p></div><span class="hbt"><button id="inst" class="inst" hidden onclick="instalar()">⬇ Instalar</button><button id="pmb" class="inst pcb" onclick="pmToggle()">▶ Apresentar</button></span></div></header>
+<main id="out"></main>
+<script>
+const $=s=>document.querySelector(s),out=$("#out");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PSI="Consulte o PSI do aluno: o inalador, a dose e quando o dar são os indicados no PSI (indicação médica). Se o PSI disser diferente, prevalece o PSI.";
+const F={
+dgs:"DGS – Programa Nacional para as Doenças Respiratórias, “Manual para abordagem da sibilância e asma em idade pediátrica” (2.ª ed., 31/10/2014)",
+jov:"DGS – Programa Nacional de Controlo da Asma, “Manual de ajuda para o jovem com asma” (2001)",
+exe:"SPAIC – Grupo de Interesse “Asma e Alergia no Desporto”, “Asma induzida pelo exercício”",
+fol:"Folheto informativo do inalador pressurizado de salbutamol (Salbutamol GP, INFARMED, revisto em 11/2024)",
+gresp:"GRESP – Grupo de Estudos de Doenças Respiratórias da APMGF, “Guia prático de gestão da asma nos cuidados de saúde primários”",
+spp:"Sociedade Portuguesa de Pneumologia, “Tudo o que deve saber sobre asma” (guia, 2017)",
+esc:"SPAIC – Grupo de Interesse “Asma”, “Asma na criança em idade escolar”",
+cri:"DGS – Programa Nacional de Controlo da Asma, “Manual de ajuda para a criança com asma” (2001)",
+myi:"My Inhaler (my-inhaler.com/pt): instruções de utilização de cada inalador e câmara expansora, segundo os fabricantes"};
+const MYI="https://my-inhaler.com/pt";
+const VCR="Vídeo: Harvard Medical School Portugal (HMSP-IDSIM/SIM/0018/2009).";
+const VIDI=`<video controls preload="none" playsinline poster="videos/inaladores.jpg" style="width:100%;border-radius:12px;background:#000"><source src="videos/inaladores.mp4" type="video/mp4"></video><p class="src" style="margin:6px 0 10px">${VCR} Pressurizado, com câmara expansora, Turbohaler, Diskus, Novolizer e Aerolizer.</p>`;
+const myiBtn=(u,t)=>`<a class="myi" href="${u}" target="_blank" rel="noopener">📱 ${t}</a>`;
+const NAO='<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#fff" stroke="#d11a1a" stroke-width="13"/><line x1="21" y1="21" x2="79" y2="79" stroke="#d11a1a" stroke-width="13"/></svg>';
+
+/* ================= PASSO A PASSO ================= */
+const ALARME=`<ul><li><b>Não melhora</b> logo a seguir ao inalador, ou <b>piora</b>.</li><li>Tem dificuldade em terminar as frases, só diz palavras soltas, ou não consegue beber.</li><li>Tem muita falta de ar, mesmo parado; curva-se para a frente.</li><li>Lábios ou língua <b>arroxeados</b>.</li><li>A pele “afunda” por cima do peito, junto ao pescoço, quando inspira; as narinas abrem e fecham com esforço.</li><li>Está agitado, sonolento, confuso ou exausto.</li><li>Pieira (chiadeira) muito forte, ou que deixa de se ouvir.</li></ul>`;
+const ST={
+crise:{n:"Crise de asma",c:"#b3261e",src:F.dgs+" (p. 24–28); "+F.gresp+" (p. 23–24); "+F.spp+" (p. 5); "+F.jov+" (p. 7); "+F.exe,s:[
+{e:"👀",t:"Reconheça a crise",x:"<p>O aluno pode ter:</p><ul><li><b>tosse</b>;</li><li><b>pieira</b> (chiadeira, “gatinhos” no peito);</li><li>sensação de <b>aperto no peito</b>;</li><li><b>dificuldade em respirar</b>.</li></ul><p>Se estiver a fazer exercício físico, <b>pare de imediato</b> a atividade.</p>"},
+{e:"🧘",t:"Ambiente calmo",x:"<p>Leve o aluno para um <b>ambiente calmo</b>.</p><p>Fique junto dele e observe-o.</p>"},
+{e:"💨",t:"Dê o inalador de alívio",x:"<p>Dê o <b>inalador de alívio indicado no PSI</b>, na dose do PSI.</p><p>De preferência <b>inalador pressurizado com câmara expansora</b> (com bocal ou com máscara).</p>",b:[["📋 Como usar o inalador pressurizado","stOpen('inal')","g"],["📱 Ver o inalador do aluno na My Inhaler","open(MYI,'_blank')","g"]]},
+{e:"📞",t:"Sinais de alarme: ligue 112",x:"<div class='alert'><b>Ligue 112 se:</b>"+ALARME+"</div><p class='sm'>Estes sinais pedem observação médica imediata. As crises moderadas e graves são emergências médicas.</p>",b:[["📞 Ligar 112","location.href='tel:112'","r"],["Melhorou: continuar →","stNext()","g"]]},
+{e:"⏳",t:"Se melhorar, continue a observar",x:"<ul><li>Observe o aluno durante <b>pelo menos 1 hora</b>.</li><li>Se os sinais voltarem ou piorarem, ligue 112.</li><li>Se voltar a precisar do inalador ao fim de pouco tempo (<b>menos de 3 horas</b>), precisa de observação médica imediata.</li></ul>"},
+{e:"📝",t:"Registe e informe",x:"<ul><li>Hora, o que observou, o inalador dado e o número de inalações.</li><li>Como o aluno respondeu.</li></ul><p>Informe o encarregado de educação: depois de uma crise, o aluno deve ser visto pelo médico assim que possível.</p>",b:[["⌂ Terminar e voltar ao início","stClose();home()","g"]]}
+]},
+inal:{n:"Inalador pressurizado",c:"#0b6e74",src:F.fol+"; "+F.dgs+" (p. 24)",s:[
+{e:"🧢",t:"1. Tire a tampa",x:"<p>Tire a tampa do bucal e verifique se está limpo, sem partículas estranhas.</p><p class='sm'>Se o inalador for novo ou não for usado há 5 dias ou mais: agite e liberte 2 doses para o ar antes de o usar.</p>"},
+{e:"🫨",t:"2. Agite bem",x:"<p>Agite bem o inalador.</p><p class='sm'>Com frio, o efeito pode diminuir: aqueça o recipiente na mão durante cerca de 2 minutos.</p>"},
+{e:"😮‍💨",t:"3. Expire",x:"<p>O aluno expira (deita o ar fora) o mais que conseguir, sem esforço.</p>"},
+{e:"👄",t:"4. Bucal na boca",x:"<p>O bucal fica entre os dentes, sem morder, com os lábios à volta.</p><p>Com <b>câmara expansora</b>: encaixe o inalador na câmara; o aluno põe o bocal da câmara na boca, ou a máscara bem ajustada ao nariz e à boca.</p>"},
+{e:"👆",t:"5. Inspire e prima",x:"<p>O aluno começa a inspirar pela boca e, <b>logo a seguir</b>, prime-se o topo do inalador, enquanto continua a inspirar forte e profundamente.</p><p class='sm'>Numa criança, pode ser o adulto a premir, logo que ela comece a inspirar.</p>"},
+{e:"⏸️",t:"6. Suster a respiração",x:"<p>O aluno retira o inalador da boca e sustém a respiração alguns segundos.</p><p>Não apresse os passos 3 a 6. Se sair “névoa” pela boca ou pelo topo, recomece no passo 2.</p>"},
+{e:"🔁",t:"7. Mais inalações?",x:"<p>Se o PSI indicar mais de uma inalação, espere <b>pelo menos meio minuto</b> e repita a partir do passo 2.</p><p>No fim, volte a pôr a tampa.</p>"},
+{e:"📱",t:"Veja o inalador do aluno",x:"<p>Cada inalador e cada câmara expansora tem a sua técnica.</p>"+VIDI+"<p>Na My Inhaler há esquemas e vídeos de todos, em português.</p>"+myiBtn(MYI+"/inhalers/metered-dose-inhaler","Inalador pressurizado")+myiBtn(MYI+"/inhalers/category/spacer#spacer","Câmaras expansoras")+myiBtn(MYI,"Todos os inaladores"),b:[["🚨 Voltar ao passo a passo da crise","stOpen('crise',0,2)","g"]]}
+]}
+};
+let SK="crise",SI=0;
+function stOpen(k,keep,i){SK=k;SI=i||0;let o=document.getElementById("ov");if(!o){o=document.createElement("div");o.className="ov";o.id="ov";document.body.appendChild(o)}stShow()}
+function stClose(){const o=document.getElementById("ov");if(o)o.remove()}
+function stNext(){if(SI<ST[SK].s.length-1){SI++;stShow()}}
+function stPrev(){if(SI>0){SI--;stShow()}}
+function stShow(){const K=ST[SK],s=K.s[SI],o=document.getElementById("ov"),last=SI===K.s.length-1;o.style.setProperty("--oc",K.c);
+o.innerHTML=`<div class="bar"><b>${esc(K.n)} · ${SI+1}/${K.s.length}</b><span><button class="pcb" onclick="fs()">⛶ Ecrã inteiro</button> <button onclick="stClose()">✕ Fechar</button></span></div>${SK==="crise"?`<div class="tmr"><a href="tel:112" style="color:#fff;font-size:1.1rem;text-decoration:none">📞 Em caso de dúvida ou sinais de alarme: <u>ligar 112</u></a></div>`:""}
+<div class="stage"><div class="em" aria-hidden="true">${s.e}</div><h2>${esc(s.t)}</h2>${s.x}${s.b?'<div class="ch">'+s.b.map(([l,a,c])=>`<button class="${c}" onclick="${a}">${esc(l)}</button>`).join("")+"</div>":""}<p class="sm">Fonte: ${esc(K.src)}.</p></div>
+<div class="foot2"><button class="pv" onclick="stPrev()" ${SI?"":"disabled"}>← Anterior</button>${last?'<button class="nx" onclick="stClose()">✓ Concluir</button>':'<button class="nx" onclick="stNext()">Seguinte →</button>'}</div>`}
+addEventListener("keydown",e=>{if(document.getElementById("ov")){if(e.key==="Escape")stClose();if(e.key==="ArrowRight")stNext();if(e.key==="ArrowLeft")stPrev();return}
+if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;if(["ArrowRight","PageDown"," "].includes(e.key)&&APR.includes(location.hash.slice(1))){e.preventDefault();pmGo(1)}if(["ArrowLeft","PageUp"].includes(e.key)&&APR.includes(location.hash.slice(1))){e.preventDefault();pmGo(-1)}if(e.key==="Escape"&&PM&&!document.fullscreenElement)pmToggle()});
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+
+/* ================= APRENDER ================= */
+const card=(e,t,b,c)=>`<div class="card ${c||""}"><h3><span>${e}</span>${t}</h3>${b}</div>`;
+const ig=(a,n3)=>`<div class="ig${n3?" n3":""}">${a.map(([e,t])=>`<div><span>${e}</span>${t}</div>`).join("")}</div>`;
+const P={
+ap_oque:{n:"O que é a asma",e:"🫁",d:"Brônquios inflamados que se apertam",src:F.jov+", p. 5–6; "+F.dgs+", p. 24",h:()=>
+card("🫁","Os brônquios",`<p>O ar entra pela traqueia, passa pelos <b>brônquios</b> e chega aos <b>alvéolos</b>, nos pulmões.</p>`+ig([["👃","Traqueia"],["🌿","Brônquios"],["🫧","Alvéolos"]],1))+
+card("🔥","Na asma",`<p>Quem tem asma tem <b>inflamação nos brônquios</b>.</p><p>Na <b>crise</b>, os brônquios contraem-se e o ar não entra nem sai à vontade dos alvéolos. Daí a falta de ar.</p>`)+
+card("📈","Uma crise vai piorando",`<p>A crise é um aumento <b>progressivo</b> da dificuldade em respirar, da tosse, da pieira e do aperto no peito. Por isso é importante reconhecer cedo os primeiros sinais.</p>`,"ye")},
+ap_sinais:{n:"Sinais de crise",e:"👀",d:"Primeiros sinais e sinais de gravidade",src:F.jov+", p. 7; "+F.esc+"; "+F.exe+"; "+F.dgs+", p. 24–28 (Quadro 7); "+F.gresp+", p. 23–24; "+F.spp+", p. 5",h:()=>
+card("👀","Os sinais",ig([["😷","Tosse"],["🐱","Pieira: chiadeira, “gatinhos” no peito"],["🫷","Aperto no peito"],["😮‍💨","Dificuldade em respirar"]])+`<p>Nem sempre estão todos presentes: pode haver só tosse ou só aperto no peito. Pioram sobretudo à noite, de manhã cedo e nas brincadeiras com mais esforço, como as corridas.</p>`)+
+card("🤧","Outros sinais frequentes",`<ul><li>O aluno sente que se <b>cansa mais depressa</b> do que os colegas.</li><li>Muitas vezes tem também rinite (comichão no nariz, espirros, nariz a pingar ou entupido) ou comichão e olhos vermelhos.</li></ul>`)+
+card("🏃","Nas crianças pequenas",`<p>Evitar correr ou saltar no recreio pode ser sinal de asma provocada pelo exercício.</p>`)+
+card("🌡️","Da crise ligeira à grave",`<div class="gv"><div style="--g:#2e7d32;background:#e8f4e9"><b>Ligeira</b>Falta de ar ao andar. Fala normalmente.</div><div style="--g:#b38f00;background:#fff8d6"><b>Moderada</b>Falta de ar ao falar; diz frases curtas. Prefere estar sentado. Pieira bem audível.</div><div style="--g:#d9480f;background:#ffe8dc"><b>Grave</b>Falta de ar mesmo em repouso. Curva-se para a frente. Só diz palavras soltas. Agitado.</div><div style="--g:#b3261e;background:var(--redbg)"><b>Emergência</b>Sonolento ou confuso. A pieira deixa de se ouvir. Lábios arroxeados.</div></div><p>As crises <b>moderadas e graves são emergências médicas</b>.</p>`)+
+card("📞","Ligue 112 se:",ALARME,"red")},
+ap_desenc:{n:"O que desencadeia uma crise",e:"🌼",d:"Fatores na escola e fora dela",src:F.jov+", p. 8–14; "+F.cri+", p. 11–15; "+F.esc+"; "+F.dgs+", p. 15–16 (Quadro 2); "+F.exe,h:()=>
+card("🌼","Fatores que podem provocar crises",ig([["🧹","Pó e ácaros"],["🐈","Pelo de cães e gatos, penas de pássaros"],["🪳","Baratas"],["🚬","Fumo de tabaco"],["🌸","Pólenes, na primavera"],["🍄","Humidade e bolor"],["🏭","Poluição"],["🥶","Frio e mudanças bruscas de temperatura"],["🤧","Constipações"],["😂","Riso ou choro muito intensos"],["🏃","Exercício físico"],["🧴","Cheiros fortes: produtos de limpeza, perfumes"],["🦠","Infeções respiratórias (vírus)"],["🎨","Algumas tintas e vernizes, alimentos e medicamentos"]],1))+
+card("🏫","Na escola",`<ul><li>Animais: o manual da DGS indica evitá-los em casa ou na escola, quando provocam a asma.</li><li>Ginásios fechados com pó e pouca ventilação, colchões de ginástica.</li><li>Cheiros intensos de produtos de limpeza e perfumes.</li><li>Cloro das piscinas; pesticidas e herbicidas nos campos de jogos.</li><li>Ar frio e seco.</li></ul>`)+
+card("🔎","Cada aluno é diferente",`<p>Quase tudo pode provocar ou não provocar asma. Cada aluno deve conhecer o que lhe faz mal; consulte o PSI.</p>`,"ye")},
+ap_inal:{n:"Inaladores e câmara expansora",e:"💨",d:"Alívio e controlo; como usar",src:F.dgs+", p. 20–24; "+F.esc+"; "+F.fol+"; "+F.myi,h:()=>
+`<div class="vs"><div><b>🆘 Alívio (de crise)</b>Abre os brônquios depressa. Usa-se de vez em quando, numa crise. O mais comum é o salbutamol.</div><div><b>🛡️ Controlo (de fundo)</b>Toma-se todos os dias, para controlar a inflamação. Nunca se interrompe sem indicação do médico, mesmo sem sintomas.</div></div>`+
+card("🚰","Depois do inalador de controlo",`<p>Depois de inalar o corticoide de controlo, o aluno deve <b>gargarejar com água</b>, para não ficarem restos do medicamento na boca.</p>`)+
+card("🧒","Que dispositivo, por idade",`<ul><li><b>Menos de 4 anos:</b> inalador pressurizado com câmara expansora e <b>máscara</b>.</li><li><b>A partir dos 4 anos:</b> câmara expansora com <b>bocal</b>.</li><li><b>Idade escolar:</b> inaladores de pó seco; em alternativa, inalador pressurizado com câmara expansora com bocal.</li></ul><p>Numa crise, o manual da DGS recomenda de preferência o inalador pressurizado com câmara expansora.</p>`)+
+card("📋","Como usar o inalador pressurizado",`<ol><li>Tirar a tampa.</li><li>Agitar bem.</li><li>Expirar.</li><li>Bucal na boca (ou na câmara expansora).</li><li>Começar a inspirar e premir logo a seguir.</li><li>Suster a respiração alguns segundos.</li><li>Mais inalações: esperar pelo menos meio minuto.</li></ol><button class="plsb" style="background:#0b6e74" onclick="stOpen('inal',0,0)">▶ Abrir o passo a passo em ecrã inteiro</button>`)+
+card("🎬","Vídeo: como usar bem os inaladores",VIDI)+
+card("📱","Todos os inaladores: My Inhaler",`<p>Esquemas e vídeos de cada inalador e câmara expansora, em português.</p>`+myiBtn(MYI+"/inhalers/metered-dose-inhaler","Inalador pressurizado")+myiBtn(MYI+"/inhalers/category/spacer#spacer","Câmaras expansoras")+myiBtn(MYI,"Todos os inaladores"))+
+card("🧽","Limpeza (inalador pressurizado)",`<p>Pelo menos uma vez por semana: tirar o recipiente de metal, lavar a parte de plástico e a tampa em água morna, secar bem e montar. <b>Não pôr o recipiente de metal na água.</b></p>`)},
+ap_exerc:{n:"Educação física e recreio",e:"⚽",d:"Pode e deve fazer exercício",src:F.exe+"; "+F.esc+"; "+F.spp+", p. 7; "+F.jov+", p. 19–20",h:()=>
+card("⚽","Pode e deve participar",`<p>Com a asma controlada, o aluno pode e deve fazer exercício, como os colegas. Nas aulas de Educação Física <b>não há limitação</b>; o professor deve ser informado de que o aluno precisa de um <b>aquecimento mais prolongado</b>.</p>`,"ok")+
+card("🔥","Prevenir sintomas",`<ul><li>Fazer um aquecimento apropriado antes (por exemplo, 15 minutos de aquecimento contínuo).</li><li>Evitar ambientes frios e secos.</li><li>Respirar pelo nariz.</li><li>Fazer pausas.</li><li>Alguns alunos usam o inalador de alívio <b>5 a 20 minutos antes</b> do exercício: só se estiver no PSI.</li></ul>`)+
+card("⏱️","Os sintomas",`<p>Podem começar durante o exercício ou poucos minutos depois, e durar 30 a 60 minutos se não forem tratados.</p>`)+
+card("🛑","Se surgirem queixas",`<ol><li><b>Parar de imediato</b> o exercício.</li><li>Dar o inalador de alívio, que o aluno deve ter sempre consigo.</li><li>Se não aliviar ou piorar depressa, com muita dificuldade em respirar: <b>ligar 112</b>.</li></ol>`,"red")},
+ap_escola:{n:"Na escola",e:"🏫",d:"Inalador à mão, avisar, informar",src:F.jov+", p. 16 e 20; "+F.exe+"; "+F.dgs+", p. 14–15",h:()=>
+card("🎒","Inalador sempre à mão",`<p>O aluno deve ter o inalador de alívio <b>sempre consigo</b>, também no recreio, na Educação Física e nas visitas de estudo.</p>`)+
+card("📣","Avisar",`<p>O aluno deve avisar o professor, o treinador e os colegas de que tem asma.</p>`)+
+card("📄","Plano escrito",`<p>O médico faz com a família um <b>plano escrito</b> com a medicação diária e o que fazer numa crise. Na escola, siga o PSI do aluno.</p>`,"ye")+
+card("📞","Depois de uma crise",`<p>Informe o encarregado de educação. O aluno deve ser visto pelo médico assim que possível.</p>`)},
+ap_teste:{n:"Teste os seus conhecimentos",e:"✅",d:"10 perguntas",h:quiz},
+ap_saber:{n:"Saber mais",e:"🔗",d:"Vídeo, My Inhaler e fontes",h:()=>card("🎬","Como usar bem os inaladores",VIDI)+card("📱","My Inhaler",`<p>Esquemas e vídeos de utilização de todos os inaladores e câmaras expansoras, em português.</p>`+myiBtn(MYI,"Abrir a My Inhaler"))+card("🔗","Fontes desta app",`<ul>${Object.values(F).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)}
+};
+const APR=Object.keys(P);
+
+const QZ=[
+["Qual destes NÃO é um sinal habitual de crise de asma?",["Pieira (chiadeira)","Aperto no peito","Febre alta"],2,"Os sinais são tosse, pieira, aperto no peito e dificuldade em respirar.",F.jov+", p. 7"],
+["Na asma, o que acontece aos brônquios durante a crise?",["Contraem-se e o ar passa com dificuldade","Ficam mais largos","Enchem-se de sangue"],0,"Os brônquios, já inflamados, contraem-se e o ar não entra nem sai à vontade.",F.jov+", p. 6"],
+["Que inalador se dá numa crise?",["O de controlo, tomado todos os dias","O inalador de alívio indicado no PSI","Qualquer inalador de um colega"],1,"Na crise usa-se o inalador de alívio, na dose do PSI. O de controlo serve para prevenir.",F.dgs+", p. 20–24"],
+["Numa crise, qual é a forma preferida de dar o inalador?",["Inalador pressurizado com câmara expansora","Diretamente para o ar, perto da cara","Em comprimido"],0,"O manual da DGS recomenda de preferência o inalador pressurizado em câmara expansora.",F.dgs+", p. 24"],
+["Um aluno de 3 anos usa câmara expansora com…",["bocal","máscara","palhinha"],1,"Abaixo dos 4 anos: câmara expansora com máscara facial; a partir daí, com bocal.",F.dgs+", p. 24"],
+["Depois de dar o inalador, o aluno só diz palavras soltas e tem os lábios arroxeados. O que faz?",["Espera 1 hora para ver se passa","Liga 112","Dá-lhe água"],1,"Não conseguir falar e cianose (lábios arroxeados) pedem observação médica imediata.",F.dgs+", p. 24–28"],
+["O aluno melhorou com o inalador. E agora?",["Volta logo a correr no recreio","Observa-o durante pelo menos 1 hora","Não é preciso fazer mais nada"],1,"Depois do broncodilatador, observa-se a criança durante pelo menos 1 hora.",F.dgs+", p. 24"],
+["Entre duas inalações do inalador pressurizado, quanto se espera?",["Pelo menos meio minuto","Nada, carrega-se duas vezes seguidas","10 minutos"],0,"O folheto indica esperar pelo menos meio minuto e repetir a partir do agitar.",F.fol],
+["Um aluno com asma pode fazer Educação Física?",["Não, nunca","Sim, com um aquecimento mais prolongado","Só se não tiver tido crises no último ano"],1,"Com a asma controlada não há limitação; o professor deve saber que precisa de um aquecimento mais prolongado.",F.exe],
+["Começa a ter tosse e pieira a meio da corrida. O que faz primeiro?",["Manda-o correr mais devagar","Pára o exercício de imediato e dá o inalador de alívio","Manda-o beber água e continuar"],1,"Se surgirem queixas, o exercício deve ser interrompido de imediato e dado o broncodilatador de curta ação.",F.exe]
+];
+let QA=[];
+function quiz(){return`<p>Toque na resposta que acha certa. A app diz se acertou e explica porquê.</p>`+QZ.map((q,i)=>`<div class="q" id="q${i}"><p>${i+1}. ${esc(q[0])}</p>${q[1].map((o,j)=>`<button onclick="ans(${i},${j})">${esc(o)}</button>`).join("")}<div class="ex"></div></div>`).join("")+`<div class="score" id="score"></div>`}
+function ans(i,j){if(QA[i]!=null)return;QA[i]=j;const q=QZ[i],el=document.getElementById("q"+i),bs=el.querySelectorAll("button");bs[q[2]].classList.add("ok");if(j!==q[2])bs[j].classList.add("no");
+el.querySelector(".ex").innerHTML=(j===q[2]?"✅ Certo! ":"❌ Não é bem assim. ")+esc(q[3])+`<small>Fonte: ${esc(q[4])}</small>`;
+const n=QA.filter(x=>x!=null).length;if(n===QZ.length)document.getElementById("score").textContent=`Resultado: ${QA.filter((x,k)=>x===QZ[k][2]).length} em ${QZ.length} certas.`}
+
+/* ================= ECRÃS ================= */
+function home(){location.hash="";render()}
+function show(id){location.hash=id;render();scrollTo(0,0)}
+function navBar(){return`<div class="nav"><button onclick="history.length>1?history.back():home()">← Anterior</button><button onclick="home()">⌂ Início</button></div>`}
+function render(){const id=location.hash.slice(1);
+if(P[id]){const p=P[id],i=APR.indexOf(id);if(id==="ap_teste")QA=[];
+out.innerHTML=`<div class="nav"><button onclick="show('aprender')">← Menu Aprender</button><button onclick="home()">⌂ Início</button></div>`+`<div class="apg" style="--c:#0b6e74"><div class="hero"><span>${p.e}</span><div><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p></div></div>${p.h()}${p.src?`<p class="src">Fonte: ${esc(p.src)}.</p>`:""}
+<div class="next">${i>0?`<button class="pv" onclick="show('${APR[i-1]}')">← Anterior</button>`:`<button class="pv" onclick="show('aprender')">← Menu Aprender</button>`}${i<APR.length-1?`<button class="nx" onclick="show('${APR[i+1]}')">Seguinte: ${esc(P[APR[i+1]].n)} →</button>`:`<button class="nx" onclick="show('aprender')">Menu Aprender</button>`}</div></div>`;return}
+if(id==="aprender"){out.innerHTML=navBar()+`<div style="--c:#0b6e74"><div class="hero"><span>📚</span><div><h2>Aprender</h2><p>Para ler com calma, fora de uma emergência. Escolha um tema.</p></div></div><div class="rows two">${APR.map(k=>`<button class="row" onclick="show('${k}')"><span>${P[k].e}</span><b>${esc(P[k].n)}<small>${esc(P[k].d)}</small></b><i>›</i></button>`).join("")}</div></div>`;return}
+if(id==="cartaz"){out.innerHTML=navBar()+`<div style="--c:#2f6f8f"><div class="hero"><span>🖨️</span><div><h2>Cartazes</h2><p>Cartazes A4 para imprimir: crise de asma e inalador pressurizado.</p></div></div><div class="rows"><button class="row" onclick="poster()"><span>🫁</span><b>Crise de asma: o que fazer<small>Para a sala do aluno.</small></b><i>›</i></button><button class="row" onclick="poster2('inal')"><span>💨</span><b>Como usar o inalador pressurizado<small>Passo a passo, para junto do inalador.</small></b><i>›</i></button></div><p class="src">Toque num cartaz e, na janela de impressão, escolha a impressora ou “Guardar como PDF”. Os cartazes têm espaços em branco para preencher à mão; não levam dados pessoais.</p></div>`;return}
+out.innerHTML=`<button class="crise" onclick="stOpen('crise')"><span>🫁</span><div><b>Está a ter uma crise de asma agora</b><small>Toque aqui: o que fazer, passo a passo</small></div></button>
+<a class="call" href="tel:112">📞 Ligar 112</a>
+<button class="med" onclick="stOpen('inal')"><span>💨</span><b>Como usar o inalador<small>Inalador pressurizado com câmara expansora</small></b><i>›</i></button>
+<a class="med" style="text-decoration:none" href="${MYI}" target="_blank" rel="noopener"><span>📱</span><b>Todos os inaladores (My Inhaler)<small>Esquemas e vídeos de cada inalador, em português</small></b><i>›</i></a>
+<h2 class="grp">Saber mais</h2><div class="rows two" style="--c:#0b6e74">
+<button class="row" onclick="show('aprender')"><span>📚</span><b>Aprender<small>O que é, sinais, desencadeantes, inaladores, Educação Física, teste</small></b><i>›</i></button>
+<button class="row" onclick="show('ap_sinais')"><span>👀</span><b>Sinais de crise e de gravidade<small>Quando ligar 112</small></b><i>›</i></button>
+<button class="row" onclick="show('ap_exerc')"><span>⚽</span><b>Educação física e recreio<small>Prevenir e o que fazer</small></b><i>›</i></button>
+<button class="row" style="--c:#2f6f8f" onclick="show('cartaz')"><span>🖨️</span><b>Cartazes<small>Crise de asma, inalador</small></b><i>›</i></button></div>
+<p class="foot"><b>${esc(PSI)}</b><br>Saúde Escolar · UCC Loures. Material de apoio; não substitui o PSI nem a formação.<br><span class="cred">App desenvolvida pela Enf.ª Susana Ferreira (Enfermeira Especialista em Enfermagem Comunitária – Saúde Familiar) · UCC Loures – Saúde Escolar. Vídeo dos inaladores: Harvard Medical School Portugal. Instruções dos inaladores: ligações para a My Inhaler.</span></p>`}
+
+/* ================= CARTAZ ================= */
+function poster(){let el=$("#poster");if(!el){el=document.createElement("div");el.id="poster";document.body.appendChild(el)}
+const s=[["👀","Reconheça a crise","Tosse, pieira (chiadeira), aperto no peito, dificuldade em respirar. Se estiver a fazer exercício, pare."],["🧘","Ambiente calmo","Leve o aluno para um ambiente calmo. Fique junto dele e observe-o."],["💨","Inalador de alívio","O indicado no PSI, na dose do PSI. De preferência com câmara expansora."],["⏳","Se melhorar","Observe-o pelo menos 1 hora. Se precisar outra vez do inalador em menos de 3 horas: observação médica."],["📝","Registe e informe","Hora, sinais, inalador e n.º de inalações. Avise o encarregado de educação."]];
+el.innerHTML=`<div class="pz"><div class="pzh"><span>🫁</span><div><h1>Crise de asma: o que fazer</h1><p>Nesta sala há um aluno com asma</p></div></div>
+<div class="pzfl"><div>Nome:</div><div>Turma:</div><div class="w">Inalador de alívio guardado em:</div><div class="w">Contacto do encarregado de educação:</div></div>
+<div class="pzg">${s.map(([e,t,p])=>`<div class="pzs"><span>${e}</span><div><b>${t}</b><p>${p}</p></div></div>`).join("")}<div class="pzs"><span>🎒</span><div><b>Inalador sempre à mão</b><p>Também no recreio, na Educação Física e nas visitas de estudo.</p></div></div></div>
+<div class="pz112"><b>📞 Ligue 112 se:</b><ul><li>não melhorar logo a seguir ao inalador, ou piorar;</li><li>não conseguir falar nem beber; muita falta de ar mesmo parado;</li><li>lábios arroxeados; pele a “afundar” junto ao pescoço ao inspirar;</li><li>agitado, sonolento, confuso ou exausto; ou tiver dúvidas.</li></ul></div>
+<div class="pzf">Saúde Escolar · UCC Loures. Baseado em: DGS, Manual para abordagem da sibilância e asma em idade pediátrica (2014). ${esc(PSI)}</div></div>`;
+setTimeout(()=>print(),50)}
+function poster2(k){let el=$("#poster");if(!el){el=document.createElement("div");el.id="poster";document.body.appendChild(el)}
+const P=PZ[k];
+el.innerHTML=`<div class="pq" style="--pc:${P.c}"><div class="pzh" style="background:${P.c}"><span>${P.e}</span><div><h1>${P.t}</h1><p>${P.sub}</p></div></div>
+<div class="pzfl"><div>Nome:</div><div>Turma:</div><div>Inalador e dose (PSI):</div><div>Guardado em:</div></div>
+<div class="pqg c3">${P.s.map(([e,t,x],i)=>`<div class="pqs"><div class="pqi em">${e}</div><b><i>${i+1}</i>${t}</b><p>${x}</p></div>`).join("")}</div>
+${P.end}
+<div class="pzf">Saúde Escolar · UCC Loures. Fonte: ${P.src}. ${esc(PSI)}</div></div>`;
+setTimeout(()=>print(),50)}
+const PZ={inal:{c:"#0b6e74",e:"💨",t:"Como usar o inalador pressurizado",sub:"Com ou sem câmara expansora",src:"Folheto informativo do inalador pressurizado de salbutamol (INFARMED); DGS, Manual para abordagem da sibilância e asma em idade pediátrica (2014)",s:[
+["🧢","Tire a tampa","Verifique se o bucal está limpo."],["🫨","Agite bem","Com frio, aqueça o inalador na mão."],["😮‍💨","Expire","Deitar o ar fora, sem esforço."],["👄","Bucal na boca","Ou na câmara expansora: bocal na boca ou máscara bem ajustada."],["👆","Inspire e prima","Começar a inspirar e premir logo a seguir. Inspirar fundo."],["⏸️","Suster a respiração","Alguns segundos. Mais inalações: esperar pelo menos meio minuto."]],
+end:`<div class="pz112"><b>📞 Ligue 112</b> se o aluno não melhorar logo a seguir ao inalador, piorar, não conseguir falar ou tiver os lábios arroxeados.</div>`}};
+
+/* Modo de apresentação (PC) */
+let PM=false,PI=0,PBACK=false;
+function pmToggle(){PM=!PM;document.body.classList.toggle("pm",PM);$("#pmb").textContent=PM?"✕ Sair":"▶ Apresentar";
+if(PM){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen();PI=0;pmLay()}
+function pmSlides(){const a=$(".apg");if(!a)return[];return[...a.children].filter(e=>!e.matches(".hero,.next,.src,.pmn,.pmar"))}
+function pmLay(){document.querySelectorAll(".pmn,.pmar").forEach(e=>e.remove());const a=$(".apg"),sl=pmSlides();
+sl.forEach(e=>e.classList.remove("pmh"));if(!PM||!a||!sl.length)return;
+if(PBACK){PI=sl.length-1;PBACK=false}PI=Math.max(0,Math.min(PI,sl.length-1));sl.forEach((e,j)=>e.classList.toggle("pmh",j!==PI));
+const id=location.hash.slice(1),i=APR.indexOf(id),last=PI===sl.length-1,nx=i<APR.length-1?P[APR[i+1]].n:null;
+const n=document.createElement("div");n.className="pmn";n.innerHTML=`${(PI>0||i>0)?`<button class="pmpv" onclick="pmGo(-1)">‹ Anterior</button>`:""}<span>${PI+1}/${sl.length}</span>${last?(nx?`<button onclick="pmGo(1)">Seguinte: ${esc(nx)} ›</button>`:""):`<button onclick="pmGo(1)">Continua ›</button>`}`;a.appendChild(n);
+["‹","›"].forEach((t,k)=>{const b=document.createElement("button");b.className="pmar "+(k?"r":"l");b.textContent=t;b.onclick=()=>pmGo(k?1:-1);a.appendChild(b)});scrollTo(0,0)}
+function pmGo(d){const sl=pmSlides(),id=location.hash.slice(1),i=APR.indexOf(id);
+if(PM&&sl.length){if(d>0&&PI<sl.length-1){PI++;pmLay();return}if(d<0&&PI>0){PI--;pmLay();return}}
+if(d>0&&i<APR.length-1){PI=0;show(APR[i+1])}else if(d<0&&i>0){PI=0;PBACK=PM;show(APR[i-1])}}
+const _render=render;render=function(){_render();if(PM)pmLay()};
+const pc=()=>matchMedia("(min-width:900px) and (pointer:fine)").matches;
+function pres(){document.body.classList.toggle("pres",pc())}
+addEventListener("resize",pres);pres();
+addEventListener("hashchange",()=>{stClose();render()});render();
+</script>
+<script>
+let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;document.getElementById('inst').hidden=false});
+addEventListener('appinstalled',()=>{DP=null;document.getElementById('inst').hidden=true});
+function instalar(){if(!DP)return;DP.prompt();DP.userChoice.finally(()=>{DP=null;document.getElementById('inst').hidden=true})}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
