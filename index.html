@@ -240,7 +240,7 @@ card("📣","Avisar",cimg("sala")+`<p>O aluno deve avisar o professor, o treinad
 card("📄","Plano escrito",`<p>O médico faz com a família um <b>plano escrito</b> com a medicação diária e o que fazer numa crise. Na escola, siga o PSI do aluno.</p>`,"ye")+
 card("📞","Depois de uma crise",`<p>Informe o encarregado de educação. O aluno deve ser visto pelo médico assim que possível.</p>`)},
 ap_teste:{n:"Teste os seus conhecimentos",e:"✅",d:"10 perguntas",h:quiz},
-ap_saber:{n:"Saber mais",e:"🔗",d:"Manuais, vídeo, My Inhaler e fontes",h:()=>manCard()+card("🎬","Como usar bem os inaladores",VIDI)+card("📱","My Inhaler",`<p>Esquemas e vídeos de utilização de todos os inaladores e câmaras expansoras, em português.</p>`+myiBtn(MYI,"Abrir a My Inhaler"))+card("🔗","Fontes desta app",`<ul>${Object.values(F).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)}
+ap_saber:{n:"Manuais, vídeo e fontes",e:"📘",d:"Manuais e folhetos, vídeo, My Inhaler e fontes",h:()=>manCard()+card("🎬","Como usar bem os inaladores",VIDI)+card("📱","My Inhaler",`<p>Esquemas e vídeos de utilização de todos os inaladores e câmaras expansoras, em português.</p>`+myiBtn(MYI,"Abrir a My Inhaler"))+card("🔗","Fontes desta app",`<ul>${Object.values(F).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)}
 };
 const APR=Object.keys(P);
 
@@ -276,12 +276,10 @@ out.innerHTML=`<button class="crise" onclick="stOpen('crise')"><span>🫁</span>
 <a class="call" href="tel:112">📞 Ligar 112</a>
 <button class="med" onclick="stOpen('inal')"><span>💨</span><b>Dicas gerais para uso de inaladores<small>Inalador pressurizado com câmara expansora</small></b><i>›</i></button>
 <a class="med" style="text-decoration:none" href="${MYI}" target="_blank" rel="noopener"><span>📱</span><b>Todos os inaladores (My Inhaler)<small>Esquemas e vídeos de cada inalador, em português</small></b><i>›</i></a>
-<h2 class="grp">Saber mais</h2><div class="rows two" style="--c:#0b6e74">
-<button class="row" onclick="show('aprender')"><span>📚</span><b>Aprender<small>O que é, sinais, desencadeantes, inaladores, Educação Física, teste</small></b><i>›</i></button>
-<button class="row" onclick="show('ap_sinais')"><span>👀</span><b>Sinais de crise e de gravidade<small>Quando ligar 112</small></b><i>›</i></button>
-<button class="row" onclick="show('ap_exerc')"><span>⚽</span><b>Educação física e recreio<small>Prevenir e o que fazer</small></b><i>›</i></button>
-<button class="row" onclick="show('ap_saber')"><span>📘</span><b>Saber mais<small>Manuais e folhetos, vídeo, fontes</small></b><i>›</i></button>
-<button class="row" style="--c:#2f6f8f" onclick="show('cartaz')"><span>🖨️</span><b>Cartazes<small>Crise de asma, inalador</small></b><i>›</i></button></div>
+<h2 class="grp">Aprender</h2><div class="rows" style="--c:#0b6e74">
+<button class="row" onclick="show('aprender')"><span>📚</span><b>Aprender<small>O que é, sinais, desencadeantes, inaladores, Educação Física, na escola, teste, manuais e vídeo</small></b><i>›</i></button></div>
+<h2 class="grp">Cartazes</h2><div class="rows" style="--c:#2f6f8f">
+<button class="row" onclick="show('cartaz')"><span>🖨️</span><b>Cartazes para imprimir<small>Crise de asma, dicas gerais para uso de inaladores</small></b><i>›</i></button></div>
 <p class="foot"><b>${esc(PSI)}</b><br>Saúde Escolar · UCC Loures. Material de apoio; não substitui o PSI nem a formação.<br><span class="cred">App desenvolvida pela Enf.ª Susana Ferreira (Enfermeira Especialista em Enfermagem Comunitária – Saúde Familiar) · UCC Loures – Saúde Escolar. Ilustrações: DGS, manuais de ajuda para a criança e para o jovem com asma (2001). Vídeo dos inaladores: Harvard Medical School Portugal. Instruções dos inaladores: ligações para a My Inhaler.</span></p>`}
 
 /* ================= CARTAZ ================= */
