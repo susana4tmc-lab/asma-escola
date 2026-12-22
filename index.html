@@ -151,6 +151,30 @@ body.pres .phs figure{max-width:420px}
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<style>.kb{position:fixed;right:14px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;border-radius:8px;padding:6px 10px;display:none;z-index:9}body.pm:not(:has(.apg)) .kb{display:block}</style><div class="kb">Setas escolhem · Enter abre · Page Down segue o percurso · Esc sai</div>
+<style>.ksel{outline:5px solid #f5c400!important;outline-offset:3px!important;box-shadow:0 0 0 3px #1b1b1b!important}</style>
+<script>/* Menus com o teclado: as setas escolhem o botão e Enter abre. PageDown, PageUp e espaço (comando de apresentação) seguem o percurso como antes */
+(function(){let cur=null;const last={};
+const items=()=>[...document.querySelectorAll("#out button,#out a[href],#out summary")].filter(x=>!x.closest(".nav,.src")&&!x.matches('[href^="tel:"]')&&shown(x));
+const key=()=>{const id=location.hash.slice(1);return APR.includes(id)?null:id};
+const shown=x=>x.offsetParent&&!x.disabled&&(!x.closest("details:not([open])")||x.tagName==="SUMMARY");
+const off=()=>{if(cur)cur.classList.remove("ksel");cur=null};
+const sel=x=>{off();x.focus({preventScroll:true});cur=x;x.classList.add("ksel");x.scrollIntoView({block:"nearest"})};
+addEventListener("focusout",off);addEventListener("pointerdown",off,true);
+addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("button,summary,a"),k=key();if(x&&k!==null){const i=items().indexOf(x);if(i>=0)last[k]=i}},true);
+addEventListener("keydown",e=>{const k=e.key;if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.getElementById("ov"))return;
+if(cur&&(k===" "||k==="PageDown"||k==="PageUp")){cur.blur();return}
+if(!/^Arrow/.test(k))return;const t=e.target;if(/^(TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==="INPUT"&&t.value))return;
+const id=key();if(id===null)return;const L=items();if(!L.length)return;
+const i=L.indexOf(document.activeElement),fw=k==="ArrowRight"||k==="ArrowDown";let n=null;
+if(i<0){if(!fw)return;const vis=L.filter(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight-40&&r.bottom>40});n=vis.includes(L[last[id]])?L[last[id]]:vis[0];if(!n)return}
+else if(k==="ArrowRight"){n=L[i+1];const c=document.querySelector(".pgc");if(!n&&c&&c.offsetParent)return}
+else if(k==="ArrowLeft"){if(!i)return;n=L[i-1]}
+else{const c=L[i].getBoundingClientRect(),mx=r=>Math.abs((r.left+r.right-c.left-c.right)/2);
+const R=L.map(x=>[x,x.getBoundingClientRect()]).filter(([,r])=>fw?r.top>=c.bottom-6:r.bottom<=c.top+6);
+if(R.length){const y=fw?Math.min(...R.map(([,r])=>r.top)):Math.max(...R.map(([,r])=>r.bottom));
+n=R.filter(([,r])=>Math.abs((fw?r.top:r.bottom)-y)<24).sort((a,b)=>mx(a[1])-mx(b[1]))[0][0]}}
+e.preventDefault();e.stopImmediatePropagation();if(n)sel(n);else if(k==="ArrowUp"||k==="ArrowDown")scrollBy(0,fw?200:-200)},true)})();</script>
 <header class="top"><div class="in"><img class="logo" src="icon-192.png" alt="" aria-hidden="true"><div><h1>Asma na escola</h1><p>Guia rápido para quem cuida na escola · Saúde Escolar UCC Loures</p></div><span class="hbt"><a class="nse" href="https://portal-nse.vercel.app" title="Voltar ao portal Necessidades de Saúde Especiais na escola">🎒 Portal</a><button id="inst" class="inst" hidden onclick="instalar()">⬇ Instalar</button><button id="pmb" class="inst pcb" onclick="pmToggle()">▶ Apresentar</button></span></div></header>
 <main id="out"></main>
 <script>
