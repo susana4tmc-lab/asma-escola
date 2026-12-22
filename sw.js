@@ -1,5 +1,5 @@
 // Funciona sem rede: guarda a app e usa sempre a versão mais recente quando há rede.
-const C='asma-escola-v18';
+const C='asma-escola-v19';
 const BASE=['videos/inaladores.jpg','./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

@@ -187,7 +187,7 @@ crise:{n:"Crise de asma",c:"#b3261e",src:F.dgs+" (p. 24–28); "+F.gresp+" (p. 2
 {e:"💨",m:"s4",t:"Dê o inalador de alívio",x:"<p>Dê o <b>inalador de alívio indicado no PSI</b>, na dose do PSI.</p><p>De preferência <b>inalador pressurizado com câmara expansora</b> (com bocal ou com máscara).</p>",b:[["📋 Dicas gerais para uso de inaladores","stOpen('inal')","g"],["📱 Ver o inalador do aluno na My Inhaler","open(MYI,'_blank')","g"]]},
 {e:"📞",t:"Sinais de alarme: ligue 112",x:"<div class='alert'><b>Ligue 112 se:</b>"+ALARME+"</div><p class='sm'>Estes sinais pedem observação médica imediata. As crises moderadas e graves são emergências médicas.</p>",b:[["📞 Ligar 112","location.href='tel:112'","r"],["Melhorou: continuar →","stNext()","g"]]},
 {e:"⏳",t:"Se melhorar, continue a observar",x:"<ul><li>Observe o aluno durante <b>pelo menos 1 hora</b>.</li><li>Se os sinais voltarem ou piorarem, ligue 112.</li><li>Se voltar a precisar do inalador ao fim de pouco tempo (<b>menos de 3 horas</b>), precisa de observação médica imediata.</li></ul>"},
-{e:"📝",t:"Registe e informe",x:"<ul><li>Hora, o que observou, o inalador dado e o número de inalações.</li><li>Como o aluno respondeu.</li></ul><p>Informe o encarregado de educação: depois de uma crise, o aluno deve ser visto pelo médico assim que possível.</p>",b:[["⌂ Terminar e voltar ao início","stClose();home()","g"]]}
+{e:"📝",t:"Registe e informe",x:"<ul><li>Hora, o que observou, o inalador dado e o número de inalações.</li><li>Como o aluno respondeu.</li></ul><p>Informe o encarregado de educação: depois de uma crise, o aluno deve ser visto pelo médico assim que possível.</p>",b:[["⌂ Terminar e voltar ao início","stClose(home)","g"]]}
 ]},
 inal:{n:"Dicas gerais para uso de inaladores",c:"#0b6e74",src:F.fol+"; "+F.dgs+" (p. 24)",s:[
 {e:"🧢",m:[["s1g","Sem câmara"],["s1","Com câmara expansora"]],t:"1. Tire a tampa",x:"<p>Tire a tampa do bucal e verifique se está limpo, sem partículas estranhas.</p><p class='sm'>Se o inalador for novo ou não for usado há 5 dias ou mais: agite e liberte 2 doses para o ar antes de o usar.</p>"},
@@ -201,10 +201,17 @@ inal:{n:"Dicas gerais para uso de inaladores",c:"#0b6e74",src:F.fol+"; "+F.dgs+"
 ]}
 };
 let SK="crise",SI=0;
-function stOpen(k,keep,i){SK=k;SI=i||0;let o=document.getElementById("ov");if(!o){o=document.createElement("div");o.className="ov";o.id="ov";document.body.appendChild(o)}stShow()}
-function stClose(){const o=document.getElementById("ov");if(o)o.remove()}
-function stNext(){if(SI<ST[SK].s.length-1){SI++;stShow()}}
-function stPrev(){if(SI>0){SI--;stShow()}}
+/* Botão "voltar" do telemóvel: cada passo é uma entrada do histórico, por isso recua um passo em vez de sair da app */
+const ovSt=()=>history.state&&history.state.ov?history.state:null;
+let AFT=null;
+function ovPush(p){const st=ovSt();history.pushState({ov:1,k:SK,i:SI,p:p?1:0,d:(st?st.d:0)+1},"")}
+function ovDraw(){let o=document.getElementById("ov");if(!o){o=document.createElement("div");o.className="ov";o.id="ov";document.body.appendChild(o)}stShow()}
+function ovSync(){const st=ovSt();if(st&&ST[st.k]){SK=st.k;SI=st.i;ovDraw();return}const o=document.getElementById("ov");if(o)o.remove();if(AFT){const f=AFT;AFT=null;f()}}
+addEventListener("popstate",ovSync);
+function stOpen(k,keep,i){SK=k;SI=i||0;ovPush();ovDraw()}
+function stClose(f){const st=ovSt();AFT=f||null;if(st)history.go(-st.d);else ovSync()}
+function stNext(){if(SI<ST[SK].s.length-1){SI++;ovPush(1);stShow()}}
+function stPrev(){if(SI>0){const st=ovSt();if(st&&st.p)history.back();else{SI--;if(st)history.replaceState({...st,i:SI},"");stShow()}}}
 function stShow(){const K=ST[SK],s=K.s[SI],o=document.getElementById("ov"),last=SI===K.s.length-1;o.style.setProperty("--oc",K.c);
 o.innerHTML=`<div class="bar"><b>${esc(K.n)} · ${SI+1}/${K.s.length}</b><span><button class="pcb" onclick="fs()">⛶ Ecrã inteiro</button> <button onclick="stClose()">✕ Fechar</button></span></div>${SK==="crise"?`<div class="tmr"><a href="tel:112" style="color:#fff;font-size:1.1rem;text-decoration:none">📞 Em caso de dúvida ou sinais de alarme: <u>ligar 112</u></a></div>`:""}
 <div class="stage">${s.g?`<div class="g4">${s.g.map(([k,c])=>`<figure><img src="${IMG[k]}" alt="">${esc(c)}</figure>`).join("")}</div>`:s.m?(Array.isArray(s.m)?`<div class="phs">${s.m.map(k=>Array.isArray(k)?`<figure><img src="${IMG[k[0]]}" alt="">${esc(k[1])}</figure>`:`<img src="${IMG[k]}" alt="">`).join("")}</div>`:`<img class="ph" src="${IMG[s.m]}" alt="">`):`<div class="em" aria-hidden="true">${s.e}</div>`}<h2>${esc(s.t)}</h2>${s.x}${s.b?'<div class="ch">'+s.b.map(([l,a,c])=>`<button class="${c}" onclick="${a}">${esc(l)}</button>`).join("")+"</div>":""}<p class="sm">Fonte: ${esc(K.src)}.${s.g?" "+ICR:""}${s.m?" Imagem: vídeo “Como usar bem os inaladores”, Harvard Medical School Portugal.":""}</p></div>
@@ -336,7 +343,7 @@ const _render=render;render=function(){_render();if(PM)pmLay()};
 const pc=()=>matchMedia("(min-width:900px) and (pointer:fine)").matches;
 function pres(){document.body.classList.toggle("pres",pc())}
 addEventListener("resize",pres);pres();
-addEventListener("hashchange",()=>{stClose();render()});render();
+addEventListener("hashchange",()=>{ovSync();render()});render();if(ovSt())ovSync();
 </script>
 <script>
 let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;document.getElementById('inst').hidden=false});
